@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
+import { buildArticleSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "6-Month IT Contract Jobs Mumbai — Pay vs Full-Time CTC 2026",
@@ -30,6 +31,23 @@ export const metadata: Metadata = {
   },
 };
 
+const articleSchema = buildArticleSchema({
+  title: "6-Month IT Contract Jobs Mumbai — Pay vs Full-Time CTC 2026",
+  description:
+    "Deciding between a 6-month IT contract and a full-time role in Mumbai? We break down the real in-hand pay differences, hidden tax costs, and career impacts for 2026.",
+  path: "/blog/contract-vs-full-time-tech-career",
+  datePublished: "2026-05-18",
+  dateModified: "2026-05-22",
+});
+
 export default function Page() {
-  return <ClientPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <ClientPage />
+    </>
+  );
 }

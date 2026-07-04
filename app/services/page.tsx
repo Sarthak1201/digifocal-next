@@ -1,25 +1,50 @@
 import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
+import { buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
+
+const TITLE = "Automation, Software & IT Consulting Services";
+const DESCRIPTION =
+  "Explore Digifocal's services: business automation & RPA, custom software development, IT & digital transformation consulting, and IT talent solutions — delivered from Thane & Mumbai across India.";
 
 export const metadata: Metadata = {
-  title: 'Our Services',
-  description: "Explore Digifocal's services: software solutions, automation, management consulting, and talent acquisition.",
-  alternates: { canonical: '/services' },
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    "automation services India",
+    "custom software development services",
+    "IT consulting services Mumbai",
+    "IT staffing solutions",
+    "digital transformation company Thane",
+  ],
+  alternates: { canonical: "/services" },
   openGraph: {
-    title: 'Our Services',
-    description: "Explore Digifocal's services: software solutions, automation, management consulting, and talent acquisition.",
-    url: '/services',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/services",
     type: "website",
-    images: ["https://digifocal.in/Dlogo.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: 'Our Services',
-    description: "Explore Digifocal's services: software solutions, automation, management consulting, and talent acquisition.",
-    images: ["https://digifocal.in/Dlogo.png"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services" },
+]);
+
 export default function Page() {
-  return <ClientPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <ClientPage />
+    </>
+  );
 }

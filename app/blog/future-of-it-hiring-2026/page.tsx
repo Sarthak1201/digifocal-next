@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
+import { buildArticleSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Companies Hiring React Developers in Pune 2026 — Salary & Skills",
@@ -30,6 +31,23 @@ export const metadata: Metadata = {
   },
 };
 
+const articleSchema = buildArticleSchema({
+  title: "Companies Hiring React Developers in Pune 2026 — Salary & Skills",
+  description:
+    "Discover the top companies hiring React developers in Pune for 2026. Real data on average salaries, essential skills, top IT hubs like Hinjewadi and Kharadi, and how to clear interviews.",
+  path: "/blog/future-of-it-hiring-2026",
+  datePublished: "2026-05-18",
+  dateModified: "2026-05-22",
+});
+
 export default function Page() {
-  return <ClientPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <ClientPage />
+    </>
+  );
 }

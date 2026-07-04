@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
+import { buildArticleSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Average IT Salary in Mumbai vs Pune vs Bangalore 2026 — Skill-wise Breakdown",
@@ -30,6 +31,23 @@ export const metadata: Metadata = {
   },
 };
 
+const articleSchema = buildArticleSchema({
+  title: "Average IT Salary in Mumbai vs Pune vs Bangalore 2026 — Skill-wise Breakdown",
+  description:
+    "A comprehensive skill-wise breakdown of average IT salaries in Mumbai, Pune, and Bangalore for 2026. Compare CTCs for React, DevOps, Full Stack, and FinTech roles, with cost-of-living context.",
+  path: "/blog/building-developer-portfolio",
+  datePublished: "2026-05-18",
+  dateModified: "2026-05-22",
+});
+
 export default function Page() {
-  return <ClientPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <ClientPage />
+    </>
+  );
 }

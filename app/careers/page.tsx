@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Careers",
     description: "Browse current IT openings at Digifocal IT Solutions across India. Apply online today.",
-    url: "/careers", type: "website", images: ["https://digifocal.in/Dlogo.png"],
+    url: "/careers", type: "website", images: ["https://digifocal.in/Digfocalwebsite.png"],
   },
   twitter: {
     card: "summary_large_image", title: "Careers",
     description: "Browse current IT openings at Digifocal IT Solutions across India. Apply online today.",
-    images: ["https://digifocal.in/Dlogo.png"],
+    images: ["https://digifocal.in/Digfocalwebsite.png"],
   },
 };
 

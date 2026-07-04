@@ -1,25 +1,50 @@
 import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
+import { buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
+
+const TITLE = "Banking & Fintech Software Solutions | Finance Industry";
+const DESCRIPTION =
+  "Digital transformation, secure platforms, process automation, and IT talent solutions for banks, NBFCs, and fintech firms in Mumbai and across India.";
 
 export const metadata: Metadata = {
-  title: 'Finance Industry Solutions',
-  description: 'Digital transformation, secure platforms, and talent solutions for banks, NBFCs, and fintech firms.',
-  alternates: { canonical: '/industries/finance' },
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    "fintech software development company",
+    "banking software solutions India",
+    "NBFC digital transformation",
+    "financial services automation Mumbai",
+  ],
+  alternates: { canonical: "/industries/finance" },
   openGraph: {
-    title: 'Finance Industry Solutions',
-    description: 'Digital transformation, secure platforms, and talent solutions for banks, NBFCs, and fintech firms.',
-    url: '/industries/finance',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/industries/finance",
     type: "website",
-    images: ["https://digifocal.in/Dlogo.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: 'Finance Industry Solutions',
-    description: 'Digital transformation, secure platforms, and talent solutions for banks, NBFCs, and fintech firms.',
-    images: ["https://digifocal.in/Dlogo.png"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Industries", path: "/industries" },
+  { name: "Finance", path: "/industries/finance" },
+]);
+
 export default function Page() {
-  return <ClientPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <ClientPage />
+    </>
+  );
 }

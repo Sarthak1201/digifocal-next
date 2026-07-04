@@ -1,25 +1,43 @@
 import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
+import { buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
+
+const TITLE = "Blog & Insights | Automation, Software & IT Careers";
+const DESCRIPTION =
+  "Latest insights from the Digifocal team on business automation, software development, IT hiring, technology trends, and tech careers in India.";
 
 export const metadata: Metadata = {
-  title: 'Blog & Insights',
-  description: 'Latest insights on IT hiring, technology trends, and career advice from the Digifocal team.',
-  alternates: { canonical: '/blogs' },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/blogs" },
   openGraph: {
-    title: 'Blog & Insights',
-    description: 'Latest insights on IT hiring, technology trends, and career advice from the Digifocal team.',
-    url: '/blogs',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/blogs",
     type: "website",
-    images: ["https://digifocal.in/Dlogo.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: 'Blog & Insights',
-    description: 'Latest insights on IT hiring, technology trends, and career advice from the Digifocal team.',
-    images: ["https://digifocal.in/Dlogo.png"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Blog", path: "/blogs" },
+]);
+
 export default function Page() {
-  return <ClientPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <ClientPage />
+    </>
+  );
 }

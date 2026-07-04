@@ -1,30 +1,52 @@
 import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
 import { Suspense } from "react";
+import { buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
+
+const TITLE = "Contact Digifocal | Automation & Software Solutions in Thane, Mumbai";
+const DESCRIPTION =
+  "Get in touch with Digifocal IT Solutions for business automation, custom software development, IT consulting, and IT talent solutions. Call +91-9892571003 or email alliance@digifocal.in.";
 
 export const metadata: Metadata = {
-  title: 'Contact Us',
-  description: 'Get in touch with Digifocal IT Solutions for custom software, automation, consulting, and IT talent solutions.',
-  alternates: { canonical: '/contact' },
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    "contact Digifocal",
+    "automation company contact Thane",
+    "software development quote Mumbai",
+    "IT consulting enquiry India",
+  ],
+  alternates: { canonical: "/contact" },
   openGraph: {
-    title: 'Contact Us',
-    description: 'Get in touch with Digifocal IT Solutions for custom software, automation, consulting, and IT talent solutions.',
-    url: '/contact',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/contact",
     type: "website",
-    images: ["https://digifocal.in/Dlogo.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: 'Contact Us',
-    description: 'Get in touch with Digifocal IT Solutions for custom software, automation, consulting, and IT talent solutions.',
-    images: ["https://digifocal.in/Dlogo.png"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Contact", path: "/contact" },
+]);
+
 export default function Page() {
   return (
-    <Suspense>
-      <ClientPage />
-    </Suspense>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <Suspense>
+        <ClientPage />
+      </Suspense>
+    </>
   );
 }

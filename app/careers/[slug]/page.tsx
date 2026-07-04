@@ -27,11 +27,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${job.title} in ${job.city} | Digifocal Careers`,
       description: desc, url: `/careers/${job.slug}`, type: "website",
-      images: ["https://digifocal.in/Dlogo.png"],
+      images: ["https://digifocal.in/Digfocalwebsite.png"],
     },
     twitter: {
       card: "summary_large_image", title: `${job.title} in ${job.city}`,
-      description: desc, images: ["https://digifocal.in/Dlogo.png"],
+      description: desc, images: ["https://digifocal.in/Digfocalwebsite.png"],
     },
   };
 }

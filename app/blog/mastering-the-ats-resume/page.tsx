@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
+import { buildArticleSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "IT Companies in Thane & Mumbai Hiring Freshers in 2026 — Full List",
@@ -30,6 +31,23 @@ export const metadata: Metadata = {
   },
 };
 
+const articleSchema = buildArticleSchema({
+  title: "IT Companies in Thane & Mumbai Hiring Freshers in 2026 — Full List",
+  description:
+    "A complete 2026 guide to IT companies, MNCs, and startups in Thane, Navi Mumbai, and Mumbai actively hiring tech freshers — Wagle Estate, Airoli Mindspace, Powai, and more.",
+  path: "/blog/mastering-the-ats-resume",
+  datePublished: "2026-05-18",
+  dateModified: "2026-05-22",
+});
+
 export default function Page() {
-  return <ClientPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <ClientPage />
+    </>
+  );
 }

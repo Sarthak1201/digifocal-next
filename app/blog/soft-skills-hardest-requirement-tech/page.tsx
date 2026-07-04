@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
+import { buildArticleSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "How to Get a 40% Hike When Switching IT Jobs in India — Real Numbers",
@@ -30,6 +31,23 @@ export const metadata: Metadata = {
   },
 };
 
+const articleSchema = buildArticleSchema({
+  title: "How to Get a 40% Hike When Switching IT Jobs in India — Real Numbers",
+  description:
+    "Actionable strategies and real salary numbers to negotiate a 40% or higher CTC hike when switching IT jobs in India in 2026.",
+  path: "/blog/soft-skills-hardest-requirement-tech",
+  datePublished: "2026-05-18",
+  dateModified: "2026-05-22",
+});
+
 export default function Page() {
-  return <ClientPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <ClientPage />
+    </>
+  );
 }

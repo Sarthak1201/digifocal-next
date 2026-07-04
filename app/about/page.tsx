@@ -1,25 +1,49 @@
 import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
+import { buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
+
+const TITLE = "About Digifocal | Automation & Software Solutions Company in Thane";
+const DESCRIPTION =
+  "Learn about Digifocal IT Solutions — a Thane-based automation and custom software company. Our mission, values, and the team helping businesses across India automate and grow.";
 
 export const metadata: Metadata = {
-  title: 'About Us',
-  description: 'Learn about Digifocal IT Solutions — our mission, values, and the team transforming businesses across India.',
-  alternates: { canonical: '/about' },
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    "about Digifocal IT Solutions",
+    "automation company Thane",
+    "software company Mumbai",
+    "IT services company India",
+  ],
+  alternates: { canonical: "/about" },
   openGraph: {
-    title: 'About Us',
-    description: 'Learn about Digifocal IT Solutions — our mission, values, and the team transforming businesses across India.',
-    url: '/about',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/about",
     type: "website",
-    images: ["https://digifocal.in/Dlogo.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: 'About Us',
-    description: 'Learn about Digifocal IT Solutions — our mission, values, and the team transforming businesses across India.',
-    images: ["https://digifocal.in/Dlogo.png"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+]);
+
 export default function Page() {
-  return <ClientPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <ClientPage />
+    </>
+  );
 }

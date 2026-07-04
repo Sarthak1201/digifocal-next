@@ -1,25 +1,50 @@
 import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
+import { buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
+
+const TITLE = "Retail & E-commerce Automation Solutions | Retail Industry";
+const DESCRIPTION =
+  "Omnichannel commerce platforms, inventory automation, and retail IT consulting from Digifocal — helping retailers and e-commerce brands in India automate and scale.";
 
 export const metadata: Metadata = {
-  title: 'Retail Industry Solutions',
-  description: 'Omnichannel commerce, inventory automation, and retail IT consulting from Digifocal.',
-  alternates: { canonical: '/industries/retail' },
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    "retail automation solutions India",
+    "e-commerce software development",
+    "inventory automation software",
+    "omnichannel retail platform Mumbai",
+  ],
+  alternates: { canonical: "/industries/retail" },
   openGraph: {
-    title: 'Retail Industry Solutions',
-    description: 'Omnichannel commerce, inventory automation, and retail IT consulting from Digifocal.',
-    url: '/industries/retail',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/industries/retail",
     type: "website",
-    images: ["https://digifocal.in/Dlogo.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: 'Retail Industry Solutions',
-    description: 'Omnichannel commerce, inventory automation, and retail IT consulting from Digifocal.',
-    images: ["https://digifocal.in/Dlogo.png"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Industries", path: "/industries" },
+  { name: "Retail", path: "/industries/retail" },
+]);
+
 export default function Page() {
-  return <ClientPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <ClientPage />
+    </>
+  );
 }
