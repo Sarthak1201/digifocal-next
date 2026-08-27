@@ -16,6 +16,11 @@ Company facts:
 - [IT & Management Consulting](https://digifocal.in/services/consulting): Digital transformation strategy, architecture review, and IT consulting for growing enterprises.
 - [IT Talent Solutions](https://digifocal.in/services/talent): IT recruitment, contract staffing, and HR consulting connecting elite tech professionals with top companies.
 
+## Products
+
+- [Clinic OS](https://digifocal.in/products/clinic-os): Web-based clinic management software for appointments, WhatsApp confirmations and reminders, patient follow-up, billing, receipts, reports, and an optional AI voice receptionist. Designed for dental clinics, medical clinics, and multi-doctor practices.
+- [Recruit AI](https://digifocal.in/products/recruit-ai): AI recruitment software that collects CVs from a connected mailbox, screens candidates against recruiter-defined mandatory skills, ranks fit, and creates consistent client-ready candidate profiles. Supports private local or cloud deployment.
+
 ## Industries
 
 - [Finance](https://digifocal.in/industries/finance): Secure platforms, automation, and digital transformation for banks, NBFCs, and fintech firms.

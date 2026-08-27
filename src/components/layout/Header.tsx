@@ -1,9 +1,10 @@
 "use client";
+
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -16,156 +17,144 @@ import {
 import { cn } from "@/lib/utils";
 
 const services = [
-  { title: "Software Solutions", href: "/services/software-solutions", description: "Web apps, Mobile apps, Custom platforms" },
-  { title: "Automation Services", href: "/services/automation", description: "RPA, Workflow automation, AI-driven automation" },
-  { title: "Management Consulting", href: "/services/consulting", description: "Digital transformation, Architecture, Strategy" },
-  { title: "Talent Solutions", href: "/services/talent", description: "Recruitment & HR consulting" },
+  { title: "Software Solutions", href: "/services/software-solutions", description: "Web apps, mobile apps and custom platforms" },
+  { title: "Automation Services", href: "/services/automation", description: "RPA, workflow and AI-driven automation" },
+  { title: "Management Consulting", href: "/services/consulting", description: "Digital transformation, architecture and strategy" },
+  { title: "Talent Solutions", href: "/services/talent", description: "Recruitment and HR consulting" },
+];
+
+const products = [
+  {
+    title: "Recruit AI",
+    href: "/products/recruit-ai",
+    description: "Fetch, screen, rank and format CVs in minutes",
+  },
+  {
+    title: "Clinic OS",
+    href: "/products/clinic-os",
+    description: "Appointments, WhatsApp, billing and patient recall",
+  },
+];
+
+const navLinks = [
+  { title: "Home", href: "/#hero", activePath: "/" },
+  { title: "About", href: "/about", activePath: "/about" },
+  { title: "Careers", href: "/careers", activePath: "/careers" },
+];
+
+const trailingNavLinks = [
+  { title: "Blogs", href: "/blogs", activePath: "/blogs" },
+  { title: "Contact", href: "/contact", activePath: "/contact" },
 ];
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-  const location = { pathname, search: "", hash: "" };
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) =>
+    path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(`${path}/`);
 
-  // Helper to close menu when a link is clicked
   const handleLinkClick = () => setMobileMenuOpen(false);
+
+  const renderDesktopLink = (item: (typeof navLinks)[number]) => (
+    <NavigationMenuItem key={item.title}>
+      <Link
+        href={item.href}
+        className={cn(
+          "block px-4 py-2 text-base font-medium transition-colors hover:text-primary",
+          isActive(item.activePath) ? "text-primary" : "text-muted-foreground",
+        )}
+      >
+        {item.title}
+      </Link>
+    </NavigationMenuItem>
+  );
+
+  const renderDropdown = (
+    label: string,
+    sectionPath: string,
+    items: typeof services,
+    compact = false,
+  ) => (
+    <NavigationMenuItem>
+      <NavigationMenuTrigger
+        className={cn(
+          "bg-transparent text-base text-muted-foreground hover:text-primary data-[state=open]:text-primary",
+          isActive(sectionPath) && "text-primary",
+        )}
+      >
+        {label}
+      </NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <ul
+          className={cn(
+            "grid gap-3 border border-border bg-card p-4",
+            compact ? "w-[440px] grid-cols-2" : "w-[500px] grid-cols-2",
+          )}
+        >
+          {items.map((item, index) => (
+            <motion.li
+              key={item.title}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.05 }}
+            >
+              <NavigationMenuLink asChild>
+                <Link
+                  href={item.href}
+                  className="group block h-full select-none rounded-sm border border-transparent p-4 transition-colors hover:border-primary/20 hover:bg-secondary"
+                >
+                  <div className="text-sm font-medium text-foreground transition-colors group-hover:text-primary">
+                    {item.title}
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                </Link>
+              </NavigationMenuLink>
+            </motion.li>
+          ))}
+        </ul>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  );
 
   return (
     <motion.header
-      className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border"
+      className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm"
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5, ease: [0.25, 0.4, 0.25, 1] }}
     >
       <div className="w-full px-4 lg:px-8">
-        <nav className="flex items-center justify-between h-16 lg:h-20">
-
-          {/* Logo */}
+        <nav className="flex h-16 items-center justify-between lg:h-20" aria-label="Primary navigation">
           <Link href="/#hero" className="flex items-center" onClick={handleLinkClick}>
             <motion.img
               src="/DigifocalLogo.jpg"
               alt="Digifocal Logo"
-              className="h-10 lg:h-12 w-auto object-contain"
+              className="h-10 w-auto object-contain lg:h-12"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden items-center lg:flex">
             <NavigationMenu>
               <NavigationMenuList>
-
-                <NavigationMenuItem>
-                  <Link href="/#hero">
-                    <NavigationMenuLink
-                      className={cn(
-                        "px-4 py-2 text-base font-medium transition-colors hover:text-primary",
-                        isActive("/") ? "text-primary" : "text-muted-foreground"
-                      )}
-                    >
-                      Home
-                    </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
-
-                <NavigationMenuItem>
-                  <Link href="/about">
-                    <NavigationMenuLink
-                      className={cn(
-                        "px-4 py-2 text-base font-medium transition-colors hover:text-primary",
-                        isActive("/about") ? "text-primary" : "text-muted-foreground"
-                      )}
-                    >
-                      About
-                    </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
-
-                {/* Careers Desktop Link */}
-                <NavigationMenuItem>
-                  <Link href="/careers">
-                    <NavigationMenuLink
-                      className={cn(
-                        "px-4 py-2 text-base font-medium transition-colors hover:text-primary",
-                        isActive("/careers") ? "text-primary" : "text-muted-foreground"
-                      )}
-                    >
-                      Careers
-                    </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
-
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger className="text-base bg-transparent text-muted-foreground hover:text-primary data-[state=open]:text-primary">
-                    Services
-                  </NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 bg-card border border-border">
-                      {services.map((service, index) => (
-                        <motion.li
-                          key={service.title}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: index * 0.05 }}
-                        >
-                          <NavigationMenuLink asChild>
-                            <Link
-                              href={service.href}
-                              className="block select-none space-y-1 p-3 transition-colors hover:bg-secondary rounded-sm"
-                            >
-                              <div className="text-sm font-medium text-foreground">
-                                {service.title}
-                              </div>
-                              <p className="text-xs text-muted-foreground mt-1.5">
-                                {service.description}
-                              </p>
-                            </Link>
-                          </NavigationMenuLink>
-                        </motion.li>
-                      ))}
-                    </ul>
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
-
-                {/* ADDED: Blogs Desktop Link */}
-                <NavigationMenuItem>
-                  <Link href="/blogs">
-                    <NavigationMenuLink
-                      className={cn(
-                        "px-4 py-2 text-base font-medium transition-colors hover:text-primary",
-                        isActive("/blogs") ? "text-primary" : "text-muted-foreground"
-                      )}
-                    >
-                      Blogs
-                    </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
-
-                <NavigationMenuItem>
-                  <Link href="/contact">
-                    <NavigationMenuLink
-                      className={cn(
-                        "px-4 py-2 text-base font-medium transition-colors hover:text-primary",
-                        isActive("/contact") ? "text-primary" : "text-muted-foreground"
-                      )}
-                    >
-                      Contact
-                    </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
-
+                {navLinks.map(renderDesktopLink)}
+                {renderDropdown("Services", "/services", services)}
+                {renderDropdown("Products", "/products", products, true)}
+                {trailingNavLinks.map(renderDesktopLink)}
               </NavigationMenuList>
             </NavigationMenu>
           </div>
 
-          {/* Mobile Menu Button */}
           <Button
             variant="ghost"
             size="icon"
             className="lg:hidden"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             <AnimatePresence mode="wait">
@@ -195,10 +184,6 @@ export function Header() {
         </nav>
       </div>
 
-      {/* --------------------------------------------------
-        Mobile Menu Dropdown
-        --------------------------------------------------
-      */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -206,87 +191,73 @@ export function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden overflow-hidden bg-background border-t border-border"
+            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border bg-background lg:hidden"
           >
-            <div className="flex flex-col px-6 py-6 space-y-4 shadow-lg">
-              <Link
-                href="/#hero"
-                onClick={handleLinkClick}
-                className={cn(
-                  "text-lg font-medium transition-colors hover:text-primary",
-                  isActive("/") ? "text-primary" : "text-foreground"
-                )}
-              >
-                Home
-              </Link>
-              <Link
-                href="/about"
-                onClick={handleLinkClick}
-                className={cn(
-                  "text-lg font-medium transition-colors hover:text-primary",
-                  isActive("/about") ? "text-primary" : "text-foreground"
-                )}
-              >
-                About
-              </Link>
+            <div className="flex flex-col space-y-4 px-6 py-6 shadow-lg">
+              {navLinks.map((item) => (
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  onClick={handleLinkClick}
+                  className={cn(
+                    "text-lg font-medium transition-colors hover:text-primary",
+                    isActive(item.activePath) ? "text-primary" : "text-foreground",
+                  )}
+                >
+                  {item.title}
+                </Link>
+              ))}
 
-              {/* Careers Mobile Link */}
-              <Link
-                href="/careers"
-                onClick={handleLinkClick}
-                className={cn(
-                  "text-lg font-medium transition-colors hover:text-primary",
-                  isActive("/careers") ? "text-primary" : "text-foreground"
-                )}
-              >
-                Careers
-              </Link>
-              
-              {/* Mobile Services Section */}
-              <div className="py-2">
-                <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-2">
-                  Services
-                </p>
-                <div className="flex flex-col space-y-3 pl-2 border-l-2 border-border/50">
-                  {services.map((service) => (
-                    <Link
-                      key={service.title}
-                      href={service.href}
-                      onClick={handleLinkClick}
-                      className="text-base text-foreground/80 hover:text-primary transition-colors"
-                    >
-                      {service.title}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+              <MobileLinkGroup label="Services" items={services} onLinkClick={handleLinkClick} />
+              <MobileLinkGroup label="Products" items={products} onLinkClick={handleLinkClick} />
 
-              {/* ADDED: Blogs Mobile Link */}
-              <Link
-                href="/blogs"
-                onClick={handleLinkClick}
-                className={cn(
-                  "text-lg font-medium transition-colors hover:text-primary",
-                  isActive("/blogs") ? "text-primary" : "text-foreground"
-                )}
-              >
-                Blogs
-              </Link>
-
-              <Link
-                href="/contact"
-                onClick={handleLinkClick}
-                className={cn(
-                  "text-lg font-medium transition-colors hover:text-primary",
-                  isActive("/contact") ? "text-primary" : "text-foreground"
-                )}
-              >
-                Contact
-              </Link>
+              {trailingNavLinks.map((item) => (
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  onClick={handleLinkClick}
+                  className={cn(
+                    "text-lg font-medium transition-colors hover:text-primary",
+                    isActive(item.activePath) ? "text-primary" : "text-foreground",
+                  )}
+                >
+                  {item.title}
+                </Link>
+              ))}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
     </motion.header>
+  );
+}
+
+function MobileLinkGroup({
+  label,
+  items,
+  onLinkClick,
+}: {
+  label: string;
+  items: typeof services;
+  onLinkClick: () => void;
+}) {
+  return (
+    <div className="py-2">
+      <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+        {label}
+      </p>
+      <div className="flex flex-col space-y-3 border-l-2 border-border/50 pl-3">
+        {items.map((item) => (
+          <Link
+            key={item.title}
+            href={item.href}
+            onClick={onLinkClick}
+            className="text-base text-foreground/80 transition-colors hover:text-primary"
+          >
+            {item.title}
+          </Link>
+        ))}
+      </div>
+    </div>
   );
 }

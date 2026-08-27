@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer className="bg-[#624d3b] text-white pt-16 pb-8 border-t border-white/10">
       <div className="container px-4 md:px-6 mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
           
           {/* Column 1: Logo & Description */}
           <div className="space-y-6">
@@ -72,7 +72,24 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3 & 4 Combined: Contact & Address Info */}
+          {/* Column 3: Products */}
+          <div>
+            <h3 className="font-semibold mb-6 text-white text-lg">Products</h3>
+            <ul className="space-y-4">
+              <li>
+                <Link href="/products/recruit-ai" className="text-gray-300 hover:text-white text-sm transition-colors">
+                  Recruit AI
+                </Link>
+              </li>
+              <li>
+                <Link href="/products/clinic-os" className="text-gray-300 hover:text-white text-sm transition-colors">
+                  Clinic OS
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact & Address Info */}
           <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-8">
             
             {/* India Office */}

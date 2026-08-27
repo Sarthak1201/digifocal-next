@@ -27,6 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/services/automation`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
     { url: `${BASE}/services/consulting`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
     { url: `${BASE}/services/talent`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
+    { url: `${BASE}/products/recruit-ai`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-08-27") },
+    { url: `${BASE}/products/clinic-os`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-08-27") },
     { url: `${BASE}/industries`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
     { url: `${BASE}/industries/finance`, changeFrequency: "monthly", priority: 0.7, lastModified: now },
     { url: `${BASE}/industries/healthcare`, changeFrequency: "monthly", priority: 0.7, lastModified: now },

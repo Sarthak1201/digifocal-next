@@ -104,6 +104,20 @@ export const ORGANIZATION_SCHEMA = {
       },
     ],
   },
+  owns: [
+    {
+      "@type": "WebApplication",
+      "@id": `${SITE_URL}/products/recruit-ai#software`,
+      name: "Digifocal Recruit AI",
+      url: `${SITE_URL}/products/recruit-ai`,
+    },
+    {
+      "@type": "WebApplication",
+      "@id": `${SITE_URL}/products/clinic-os#software`,
+      name: "Clinic OS",
+      url: `${SITE_URL}/products/clinic-os`,
+    },
+  ],
 };
 
 export const WEBSITE_SCHEMA = {
