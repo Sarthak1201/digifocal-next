@@ -94,13 +94,13 @@ export function ProductLandingPage({
 
   return (
     <Layout>
-      <section className="relative isolate overflow-hidden bg-background py-20 lg:py-28">
+      <section className="relative isolate overflow-hidden bg-background py-16 sm:py-20 lg:py-28">
         <div className="absolute inset-0 -z-20 bg-grid-pattern opacity-[0.12]" />
         <div className="absolute inset-x-0 top-0 -z-10 h-[36rem] bg-gradient-to-b from-[#624d3b]/25 via-background/40 to-background" />
         <div className={"absolute -right-40 top-20 -z-10 h-[34rem] w-[34rem] rounded-full blur-3xl " + themeStyles.glow} />
 
-        <div className="enterprise-container grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
-          <div className="animate-fade-up">
+        <div className="enterprise-container grid min-w-0 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
+          <div className="min-w-0 animate-fade-up">
             <Link
               href="/"
               className="mb-7 flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
@@ -113,7 +113,7 @@ export function ProductLandingPage({
               {eyebrow}
             </div>
 
-            <h1 className="max-w-3xl text-balance text-5xl leading-[1.02] md:text-6xl lg:text-7xl">
+            <h1 className="max-w-3xl break-words text-balance text-4xl leading-[1.04] sm:text-5xl md:text-6xl lg:text-7xl lg:leading-[1.02]">
               {headline}{" "}
               <span className="text-primary">{accentHeadline}</span>
             </h1>
@@ -123,7 +123,7 @@ export function ProductLandingPage({
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="xl" variant="enterprise">
-                <Link href="/contact">
+                <Link href={`/contact?product=${encodeURIComponent(productName)}`}>
                   Book a product walkthrough <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
@@ -142,7 +142,7 @@ export function ProductLandingPage({
             </div>
           </div>
 
-          <div className="relative animate-fade-in">
+          <div className="relative mx-auto w-full min-w-0 max-w-[44rem] animate-fade-in">
             <div className="absolute inset-10 -z-10 rounded-full bg-primary/10 blur-3xl" />
             <Image
               src={heroImage}
@@ -150,8 +150,8 @@ export function ProductLandingPage({
               width={1536}
               height={1024}
               priority
-              className="h-auto w-full object-contain drop-shadow-[0_35px_45px_rgba(0,0,0,0.5)]"
-              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="block h-auto w-full max-w-full object-contain drop-shadow-[0_35px_45px_rgba(0,0,0,0.5)]"
+              sizes="(max-width: 640px) calc(100vw - 3rem), (max-width: 1024px) calc(100vw - 3rem), 58vw"
             />
           </div>
         </div>
@@ -274,19 +274,19 @@ export function ProductLandingPage({
             {screens.map((screen, index) => (
               <article
                 key={screen.title}
-                className="grid overflow-hidden border border-border bg-card lg:grid-cols-[1.15fr_0.85fr]"
+                className="grid min-w-0 overflow-hidden border border-border bg-card lg:grid-cols-[1.15fr_0.85fr]"
               >
-                <div className={index % 2 === 1 ? "lg:order-2" : ""}>
+                <div className={(index % 2 === 1 ? "lg:order-2 " : "") + "min-w-0 overflow-hidden bg-black/20"}>
                   <Image
                     src={screen.image}
                     alt={screen.alt}
                     width={1920}
                     height={920}
-                    className="h-full min-h-[280px] w-full object-cover object-top"
-                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="block h-auto w-full max-w-full object-contain object-top lg:h-full lg:min-h-[280px] lg:object-cover"
+                    sizes="(max-width: 640px) calc(100vw - 3rem), (max-width: 1024px) calc(100vw - 3rem), 58vw"
                   />
                 </div>
-                <div className="flex flex-col justify-center p-8 md:p-12 lg:p-14">
+                <div className="min-w-0 p-6 sm:p-8 md:p-12 lg:flex lg:flex-col lg:justify-center lg:p-14">
                   <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{screen.eyebrow}</span>
                   <h3 className="mt-5 text-2xl text-foreground md:text-3xl">{screen.title}</h3>
                   <p className="mt-4 leading-relaxed text-muted-foreground">{screen.description}</p>
@@ -332,7 +332,7 @@ export function ProductLandingPage({
             <h2 className="mx-auto mt-6 max-w-3xl text-balance text-foreground">{ctaTitle}</h2>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">{ctaDescription}</p>
             <Button asChild size="xl" variant="enterprise" className="mt-8">
-              <Link href="/contact">
+              <Link href={`/contact?product=${encodeURIComponent(productName)}`}>
                 Talk to our team <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>

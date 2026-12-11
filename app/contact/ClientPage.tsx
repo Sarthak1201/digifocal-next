@@ -1,7 +1,7 @@
 "use client";
-import { useState, useEffect } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation"; // Added for redirect logic
-import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react"; // Added CheckCircle2
+import { useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,35 +9,48 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 
-// --- CONFIGURATION ---
-const RECRUITER_EMAIL = "alliance@digifocal.in";
-
 export default function Contact() {
   const { toast } = useToast();
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
-  // Hooks for handling the redirect return
-  const pathname = usePathname();
-  const router = useRouter();
   const searchParams = useSearchParams();
+  const product = (searchParams.get("product") ?? "").slice(0, 80);
 
-  // --- LOGIC TO TRIGGER SUCCESS VIEW ON RETURN ---
-  useEffect(() => {
-    // Check if URL has ?success=true
-    if (searchParams.get("success") === "true") {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setIsSubmitting(true);
+    setSubmitError("");
+
+    const form = event.currentTarget;
+    const body = new URLSearchParams();
+    new FormData(form).forEach((value, key) => {
+      if (typeof value === "string") body.append(key, value);
+    });
+
+    try {
+      const response = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+      });
+
+      if (!response.ok) throw new Error("Submission failed");
+
+      form.reset();
       setShowSuccessMessage(true);
-
-      // Trigger the toast notification
       toast({
         title: "Message sent successfully",
         description: "We'll get back to you within 24-48 hours.",
         variant: "default",
       });
-
-      // Clear the URL so it doesn't happen again on refresh
-      router.replace(pathname);
+    } catch {
+      setSubmitError("We couldn't send your message. Please try again or email alliance@digifocal.in.");
+    } finally {
+      setIsSubmitting(false);
     }
-  }, [searchParams, pathname, router, toast]);
+  };
 
   return (
     <Layout>
@@ -154,20 +167,23 @@ export default function Contact() {
                       Send Us a Message
                     </h2>
 
-                    <form 
-                      action={`https://formsubmit.co/${RECRUITER_EMAIL}`} 
-                      method="POST" 
+                    <form
+                      name="contact"
+                      method="POST"
+                      data-netlify="true"
+                      netlify-honeypot="bot-field"
+                      onSubmit={handleSubmit}
                       className="space-y-6"
                     >
-                      {/* FormSubmit Configuration Fields */}
-                      <input 
-                        type="hidden" 
-                        name="_next" 
-                        value={`${window.location.origin}${window.location.pathname}?success=true`} 
-                      />
-                      <input type="hidden" name="_subject" value="New Contact Form Inquiry" />
-                      <input type="hidden" name="_captcha" value="false" />
-                      <input type="hidden" name="_template" value="table" />
+                      <input type="hidden" name="form-name" value="contact" />
+                      <input type="hidden" name="subject" value="New Digifocal enquiry from %{formName} (%{submissionId})" data-remove-prefix />
+                      <input type="hidden" name="inquirySource" value={product ? `${product} product page` : "Contact page"} />
+                      <p className="hidden" aria-hidden="true">
+                        <label>
+                          Don&apos;t fill this out if you&apos;re human:
+                          <input name="bot-field" tabIndex={-1} autoComplete="off" />
+                        </label>
+                      </p>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
@@ -230,9 +246,10 @@ export default function Contact() {
                         <Label htmlFor="subject">Subject *</Label>
                         <Input
                           id="subject"
-                          name="subject" // FormSubmit uses this inside the email body, distinct from _subject email header
+                          name="inquirySubject"
                           required
                           placeholder="Project Inquiry"
+                          defaultValue={product ? `${product} product walkthrough` : ""}
                           className="bg-background border-border"
                         />
                       </div>
@@ -253,11 +270,17 @@ export default function Contact() {
                         type="submit"
                         variant="enterprise"
                         size="lg"
+                        disabled={isSubmitting}
                         className="w-full md:w-auto"
                       >
-                        Send Message
+                        {isSubmitting ? "Sending..." : "Send Message"}
                         <Send className="w-4 h-4 ml-2" />
                       </Button>
+                      {submitError && (
+                        <p role="alert" className="text-sm text-red-400">
+                          {submitError}
+                        </p>
+                      )}
                     </form>
                   </>
                 )}

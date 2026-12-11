@@ -17,7 +17,7 @@ export default function PrivacyPolicy() {
           <div className="max-w-3xl">
             <h1 className="text-white text-4xl md:text-5xl font-bold mb-6">Privacy Policy</h1>
             <p className="text-xl text-white/80 leading-relaxed">
-              Effective Date: March 12, 2026
+              Effective Date: March 12, 2026 · Last updated: December 11, 2026
             </p>
           </div>
         </div>
@@ -87,9 +87,62 @@ export default function PrivacyPolicy() {
                 </p>
               </div>
 
+              <div id="clinic-system">
+                <h2 className="text-2xl font-bold text-white mb-4 border-b border-white/10 pb-3">
+                  6. Back2Life Physio Clinic System and WhatsApp Messaging
+                </h2>
+                <div className="space-y-6">
+                  <p>
+                    This section applies to the Back2Life Physio Clinic System (the "Clinic System"), a clinic management application built and operated by Digifocal for physiotherapy clinics. The clinic that uses the Clinic System decides what patient information is recorded and why, and is responsible for it as the data fiduciary under India&apos;s Digital Personal Data Protection Act, 2023. Digifocal processes that information only on the clinic&apos;s instructions, to provide the service.
+                  </p>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-white mb-2">Information the Clinic System processes</h3>
+                    <ul className="list-disc pl-6 space-y-2">
+                      <li><span className="text-white">Clinic staff accounts:</span> name, username, role and sign-in activity.</li>
+                      <li><span className="text-white">Patient records entered by the clinic:</span> name, phone number, appointments, treatment and session notes, care plans, home exercise programmes, invoices and payments.</li>
+                      <li><span className="text-white">WhatsApp messaging records:</span> the patient&apos;s WhatsApp number, the messages the clinic sends and receives through the Clinic System, and delivery and read status.</li>
+                      <li><span className="text-white">Connection details from Meta:</span> when a clinic connects its WhatsApp Business account, we receive that account&apos;s identifiers, its business phone number identifier and an access token limited to that account. We request only your basic public profile to complete the sign-in, and we do not access personal Facebook or Instagram content.</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-white mb-2">How we use it</h3>
+                    <p>
+                      Only to run the Clinic System for the clinic: managing appointments and records, and sending the clinic&apos;s WhatsApp messages to its patients, such as appointment confirmations and reminders, follow-ups on missed visits or unfinished treatment plans, links to prescribed exercise programmes and online consultation links. We do not sell personal information, and we do not use patient information for advertising.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-white mb-2">WhatsApp and Meta</h3>
+                    <p>
+                      Messages are sent through the WhatsApp Business Platform operated by Meta, from the clinic&apos;s own WhatsApp Business number. To deliver them, the recipient&apos;s phone number and the message content are shared with Meta, which processes them under the WhatsApp Business terms and Meta&apos;s own privacy policy. Clinics are responsible for obtaining their patients&apos; consent before messaging them. Patients can stop receiving messages at any time by replying STOP or by asking the clinic.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-white mb-2">Sharing, storage and security</h3>
+                    <p>
+                      We share Clinic System data only with Meta as described above, with service providers who host and operate the system for us under confidentiality obligations, or where the law requires it. We protect it with encrypted connections, role-based access for clinic staff, and access tokens that stay on our servers and are never exposed in the browser. We keep the data while the clinic uses the Clinic System, and delete it within 30 days of the clinic ending the service, unless the law requires us to keep it longer.
+                    </p>
+                  </div>
+
+                  <div id="data-deletion">
+                    <h3 className="text-lg font-semibold text-white mb-2">Your rights and data deletion</h3>
+                    <p>
+                      Patients can ask their clinic to access, correct or delete their information, or contact us directly. Clinics can disconnect the Clinic System at any time from Meta Business Settings, under Integrations, then Connected apps, and can ask us to delete their data. To request deletion, email{' '}
+                      <a href="mailto:info@digifocal.in?subject=Data%20deletion%20request" className="text-[#AB784A] hover:text-[#976436] transition-colors hover:underline font-medium">
+                        info@digifocal.in
+                      </a>{' '}
+                      with the subject &quot;Data deletion request&quot; and the clinic name or phone number concerned. We will confirm the request, delete the data within 30 days and tell you when it is done.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
               <div>
                 <h2 className="text-2xl font-bold text-white mb-4 border-b border-white/10 pb-3">
-                  6. Consent
+                  7. Consent
                 </h2>
                 <p>
                   By using our website, you hereby consent to our Privacy Policy and agree to its Terms and Conditions.
@@ -98,7 +151,7 @@ export default function PrivacyPolicy() {
 
               <div>
                 <h2 className="text-2xl font-bold text-white mb-4 border-b border-white/10 pb-3">
-                  7. Contact Us
+                  8. Contact Us
                 </h2>
                 <p>
                   If you have additional questions or require more information, contact us at{' '}
