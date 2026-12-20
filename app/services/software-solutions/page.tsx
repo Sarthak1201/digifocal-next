@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
 import { buildServiceSchema, buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
 
-const TITLE = "Custom Software Development Company in Mumbai & Thane, India";
+const TITLE = "Custom Software Development, Mumbai & Thane | Digifocal";
 const DESCRIPTION =
   "Digifocal builds custom software solutions — web applications, mobile apps, full-stack development, and unified digital platforms engineered for scale. Based in Thane & Mumbai, serving all of India.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "custom software development company",

@@ -35,16 +35,14 @@ export function HeroSection() {
           
           <motion.h1 
             className="text-foreground mb-8 text-6xl md:text-8xl font-bold tracking-tight"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.4, 0.25, 1] }}
+            // Rendered visible on the server: the H1 is the page's main text and
+            // likely LCP element, so it must not wait for JavaScript to fade in.
+            initial={false}
           >
             Technology That  
             <motion.span 
               className="block text-primary mt-2"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: 0.4, ease: [0.25, 0.4, 0.25, 1] }}
+              initial={false}
             >
               Transforms Business
             </motion.span>
@@ -56,11 +54,10 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5, ease: "easeOut" }}
           >
-            {/* Removed the extra color class so it stays the original muted color */}
             <span className="block mb-2">
               No generic solutions.
             </span>
-            Just digital products and systems that help your business grow and stand out.
+            Business automation, custom software and IT staffing for companies in Mumbai, Thane and across India. Plus two products: Clinic OS for clinics and Recruit AI for recruiters.
           </motion.p>
 
           <motion.div 
@@ -78,6 +75,14 @@ export function HeroSection() {
                   Explore Our Services
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Link>
+              </Button>
+            </motion.div>
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <Button variant="outline" size="xl" className="text-lg px-8 py-6 w-full sm:w-auto" asChild>
+                <Link href="/contact">Talk to us</Link>
               </Button>
             </motion.div>
           </motion.div>

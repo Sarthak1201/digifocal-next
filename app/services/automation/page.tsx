@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
 import { buildServiceSchema, buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
 
-const TITLE = "Business Automation & RPA Services in Mumbai, Thane & India";
+const TITLE = "Business Automation & RPA Services in Mumbai | Digifocal";
 const DESCRIPTION =
   "Digifocal delivers RPA, business workflow automation, and AI-driven automation services in Mumbai, Thane & across India — eliminate manual work, cut costs, and scale operations.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "business automation services",

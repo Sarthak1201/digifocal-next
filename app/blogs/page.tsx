@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
 import { buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
 
-const TITLE = "Blog & Insights | Automation, Software & IT Careers";
+const TITLE = "IT Careers Blog: Salaries, Hiring & Interviews | Digifocal";
 const DESCRIPTION =
   "Latest insights from the Digifocal team on business automation, software development, IT hiring, technology trends, and tech careers in India.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/blogs" },
   openGraph: {

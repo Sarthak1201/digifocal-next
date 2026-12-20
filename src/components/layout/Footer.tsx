@@ -11,11 +11,14 @@ export function Footer() {
           
           {/* Column 1: Logo & Description */}
           <div className="space-y-6">
-            <Link href="/" className="inline-block">
+            <Link href="/" className="inline-block" aria-label="Digifocal IT Solutions home">
               {/* Logo from public folder */}
               <img
                 src="/DigifocalLogo.jpg"
                 alt="Digifocal IT Solutions"
+                width={120}
+                height={48}
+                loading="lazy"
                 className="h-12 w-auto object-contain rounded-sm bg-white p-1" 
               />
             </Link>
@@ -25,9 +28,10 @@ export function Footer() {
             <div className="flex gap-4">
               {/* LinkedIn */}
               <a 
-                href="https://www.linkedin.com/company/digifocal-it-solutions/?viewAsMember=true" 
-                target="_blank" 
+                href="https://www.linkedin.com/company/digifocal-it-solutions/"
+                target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Digifocal IT Solutions on LinkedIn"
                 className="text-gray-300 hover:text-white transition-colors"
               >
                 <Linkedin className="w-5 h-5" />
@@ -35,9 +39,10 @@ export function Footer() {
               
               {/* Instagram */}
               <a 
-                href="https://www.instagram.com/digifocal.it?igsh=YXpraWE5ZnI1MGk2" 
-                target="_blank" 
-                rel="noopener noreferrer" 
+                href="https://www.instagram.com/digifocal.it"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Digifocal IT Solutions on Instagram"
                 className="text-gray-300 hover:text-white transition-colors"
               >
                 <Instagram className="w-5 h-5" />
@@ -103,7 +108,7 @@ export function Footer() {
                </p>
                <div className="flex items-center gap-2 text-gray-300 text-sm mb-1">
                  <Phone className="w-4 h-4" />
-                 <a href="tel:02220814925" className="hover:text-white transition-colors">+91-9892571003</a>
+                 <a href="tel:+919892571003" className="hover:text-white transition-colors">+91-9892571003</a>
                </div>
             </div>
 
@@ -118,7 +123,7 @@ export function Footer() {
               </p>
               <div className="flex items-center gap-2 text-gray-300 text-sm mb-6">
                  <Phone className="w-4 h-4" />
-                 <a href="tel:+18169596139" className="hover:text-white transition-colors">+91-9892571003</a>
+                 <a href="tel:+919892571003" className="hover:text-white transition-colors">+91-9892571003</a>
               </div>
 
               {/* Working Hours */}

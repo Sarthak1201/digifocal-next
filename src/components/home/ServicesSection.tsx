@@ -9,7 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 // Ensure this matches your file name exactly in the public folder
-const serviceBg = "/Digfocalwebsite.png";
+const serviceBg = "/Digfocalwebsite.webp";
 
 const servicesList = [
   { icon: Code2, title: "Software Solutions", href: "/services/software-solutions" },
@@ -89,10 +89,14 @@ export function ServicesSection() {
         className="absolute inset-0 z-10 overflow-hidden bg-muted origin-left hidden lg:block" // Hidden by default on mobile via CSS class as well to prevent flash
         style={{ width: '100%', height: '100%' }}
       >
-        <img 
+        <img
           src={serviceBg}
-          alt="Our Expertise"
-          className="w-full h-full object-cover object-top" 
+          alt="Digifocal IT Solutions website and services overview"
+          width={1536}
+          height={1024}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-top"
         />
         {/* Overlay */}
         <div className="absolute inset-0 bg-black/30 pointer-events-none" /> 

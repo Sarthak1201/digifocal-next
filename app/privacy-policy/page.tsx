@@ -10,13 +10,13 @@ export const metadata: Metadata = {
     description: "Read Digifocal IT Solutions' privacy policy to understand how we handle your data.",
     url: '/privacy-policy',
     type: "website",
-    images: ["https://digifocal.in/Digfocalwebsite.png"],
+    images: ["https://digifocal.in/og-image.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: 'Privacy Policy',
     description: "Read Digifocal IT Solutions' privacy policy to understand how we handle your data.",
-    images: ["https://digifocal.in/Digfocalwebsite.png"],
+    images: ["https://digifocal.in/og-image.jpg"],
   },
 };
 

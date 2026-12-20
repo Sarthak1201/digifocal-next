@@ -12,6 +12,9 @@ import {
   Bot,          // Added for Automation
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
+import { DetailSections } from "@/components/content/DetailSections";
+import { SERVICE_CONTENT } from "@/data/pageContent";
+
 import { Button } from "@/components/ui/button";
 
 const capabilities = [
@@ -72,7 +75,7 @@ export default function SoftwareSolutions() {
             <h1 className="text-foreground mb-6">Software Solutions</h1>
 
             <p className="text-xl text-muted-foreground leading-relaxed">
-              Development of responsive approach for both Web and Mobile apps across all operating systems.
+              Custom web applications, mobile apps and e-commerce stores, built to work on every device and operating system.
             </p>
           </div>
         </div>
@@ -103,6 +106,7 @@ export default function SoftwareSolutions() {
           </div>
         </div>
       </section>
+      <DetailSections content={SERVICE_CONTENT.software} />
     </Layout>
   );
 }

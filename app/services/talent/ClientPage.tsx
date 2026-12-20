@@ -9,6 +9,9 @@ import {
   Award,
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
+import { DetailSections } from "@/components/content/DetailSections";
+import { SERVICE_CONTENT } from "@/data/pageContent";
+
 import { Button } from "@/components/ui/button";
 
 const capabilities = [
@@ -89,6 +92,7 @@ export default function TalentSolutions() {
           </div>
         </div>
       </section>
+      <DetailSections content={SERVICE_CONTENT.talent} />
     </Layout>
   );
 }

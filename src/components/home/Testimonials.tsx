@@ -110,13 +110,19 @@ export function TestimonialsSection() {
               <button
                 key={idx}
                 onClick={() => setActiveIndex(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === activeIndex
-                    ? "w-8 bg-primary"
-                    : "w-2 bg-muted-foreground/30 hover:bg-primary/50"
-                }`}
+                // 24x24 tap target (WCAG 2.2 SC 2.5.8) around the small visual dot
+                className="flex h-6 min-w-6 items-center justify-center"
                 aria-label={`Go to testimonial ${idx + 1}`}
-              />
+                aria-current={idx === activeIndex ? "true" : undefined}
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    idx === activeIndex
+                      ? "w-8 bg-primary"
+                      : "w-2 bg-muted-foreground/30 hover:bg-primary/50"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

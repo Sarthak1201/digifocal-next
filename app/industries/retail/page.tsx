@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
 import { buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
 
-const TITLE = "Retail & E-commerce Automation Solutions | Retail Industry";
+const TITLE = "Retail & E-commerce Software and Automation | Digifocal";
 const DESCRIPTION =
   "Omnichannel commerce platforms, inventory automation, and retail IT consulting from Digifocal — helping retailers and e-commerce brands in India automate and scale.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "retail automation solutions India",

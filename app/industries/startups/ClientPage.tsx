@@ -2,6 +2,9 @@
 import Link from "next/link";
 import { ArrowRight, Rocket } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
+import { DetailSections } from "@/components/content/DetailSections";
+import { INDUSTRY_CONTENT } from "@/data/pageContent";
+
 import { Button } from "@/components/ui/button";
 
 export default function Startups() {
@@ -22,6 +25,7 @@ export default function Startups() {
           </div>
         </div>
       </section>
+      <DetailSections content={INDUSTRY_CONTENT.startups} />
       <section className="section-padding bg-primary">
         <div className="enterprise-container text-center">
           <h2 className="text-primary-foreground mb-4">Scale Your Business</h2>

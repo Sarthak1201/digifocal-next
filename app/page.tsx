@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
 import { buildFaqSchema, HOME_FAQS, OG_IMAGE } from "@/lib/schema";
 
-const TITLE =
-  "Digifocal IT Solutions | Business Automation & Custom Software Company";
+const TITLE = "Digifocal IT Solutions | Automation & Software, Thane";
 const DESCRIPTION =
-  "Digifocal IT Solutions is an automation and software solutions company in Thane & Mumbai, India. We deliver RPA, workflow automation, AI automation, custom software development, IT consulting, and IT talent solutions.";
+  "Automation and software company in Thane & Mumbai: RPA and workflow automation, custom software, IT consulting and IT staffing, plus Clinic OS and Recruit AI.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "/",
     type: "website",
-    images: [{ url: OG_IMAGE, width: 1536, height: 1024, alt: "Digifocal IT Solutions" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 800, alt: "Digifocal IT Solutions" }],
   },
   twitter: {
     card: "summary_large_image",

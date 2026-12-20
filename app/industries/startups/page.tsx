@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
 import { buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
 
-const TITLE = "MVP Development & Startup Software Solutions | Startups";
+const TITLE = "MVP Development & Startup Software | Digifocal";
 const DESCRIPTION =
   "MVP development, scalable architecture, automation, and tech-team building for ambitious startups — Digifocal helps founders in Mumbai, Thane & across India ship faster.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "MVP development company India",

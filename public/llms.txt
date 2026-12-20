@@ -3,8 +3,9 @@
 > Digifocal IT Solutions is a business automation and custom software solutions company headquartered in Thane, Mumbai, India. We deliver RPA (robotic process automation), workflow automation, AI-driven automation, custom software development, IT & digital transformation consulting, and IT talent solutions for enterprises and startups across India.
 
 Company facts:
-- Founded and headquartered at 233, Swastik Plaza, Pokhran Road 2, Subhash Nagar, Thane (West), Maharashtra, India – 400601
+- Headquartered at 233, Swastik Plaza, Pokhran Road 2, Subhash Nagar, Thane (West), Maharashtra, India – 400601
 - Contact: alliance@digifocal.in | +91-9892571003
+- Office hours: Monday to Saturday, 10:00 AM to 7:00 PM IST (2nd and 4th Saturday closed)
 - Serves clients in Mumbai, Thane, Navi Mumbai, and across India; works with international clients remotely
 - Trusted by enterprises including HDFC Ergo, Kalpataru, Datamatics, NSEIT, Mastek, and GreenPly
 - Industries served: finance & fintech, healthcare, retail & e-commerce, and startups
@@ -24,7 +25,7 @@ Company facts:
 ## Industries
 
 - [Finance](https://digifocal.in/industries/finance): Secure platforms, automation, and digital transformation for banks, NBFCs, and fintech firms.
-- [Healthcare](https://digifocal.in/industries/healthcare): HIPAA-aware software, EHR integrations, and healthcare workflow automation.
+- [Healthcare](https://digifocal.in/industries/healthcare): Healthcare software, EHR integrations, and healthcare workflow automation.
 - [Retail](https://digifocal.in/industries/retail): Omnichannel commerce, inventory automation, and retail IT consulting.
 - [Startups](https://digifocal.in/industries/startups): MVP development, scalable architecture, and tech-team building.
 

@@ -2,6 +2,9 @@
 import Link from "next/link";
 import { ArrowRight, Bot, Workflow, Brain, Cog, FileText } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
+import { DetailSections } from "@/components/content/DetailSections";
+import { SERVICE_CONTENT } from "@/data/pageContent";
+
 import { Button } from "@/components/ui/button";
 
 const capabilities = [
@@ -51,9 +54,9 @@ export default function Automation() {
             <h1 className="text-foreground mb-6">Automation Services</h1>
 
             <p className="text-xl text-muted-foreground leading-relaxed">
-            To identify Repetitive process in your business and automate them 
-            with the help of process Automation tools so that your workforce 
-            can do better and advanced level work to be motivated at workplace.
+              We find the repetitive, rule-based processes in your business and
+              automate them with RPA and workflow automation, so your team can
+              spend its time on higher-value work.
             </p>
           </div>
         </div>
@@ -84,6 +87,7 @@ export default function Automation() {
           </div>
         </div>
       </section>
+      <DetailSections content={SERVICE_CONTENT.automation} />
     </Layout>
   );
 }

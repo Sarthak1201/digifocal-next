@@ -128,10 +128,13 @@ export function Header() {
     >
       <div className="w-full px-4 lg:px-8">
         <nav className="flex h-16 items-center justify-between lg:h-20" aria-label="Primary navigation">
-          <Link href="/#hero" className="flex items-center" onClick={handleLinkClick}>
+          <Link href="/#hero" className="flex items-center" onClick={handleLinkClick} aria-label="Digifocal IT Solutions home">
             <motion.img
               src="/DigifocalLogo.jpg"
-              alt="Digifocal Logo"
+              alt="Digifocal IT Solutions"
+              width={340}
+              height={149}
+              fetchPriority="high"
               className="h-10 w-auto object-contain lg:h-12"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

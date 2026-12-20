@@ -126,7 +126,7 @@ export default function Blog1() {
                 <li><strong className="text-white">Senior/Lead (7+ Years):</strong> ₹25 LPA – ₹45+ LPA. At this stage, you are paid for architecture, mentoring, and system design — not just writing components.</li>
               </ul>
               <p>
-                If you want a deeper city-by-city comparison of how these numbers stack up against Mumbai and Bangalore, read our detailed breakdown on <Link href="/blog/building-developer-portfolio" className="text-[#AB784A] underline">average IT salaries across Mumbai, Pune, and Bangalore</Link>.
+                If you want a deeper city-by-city comparison of how these numbers stack up against Mumbai and Bangalore, read our detailed breakdown on <Link href="/blog/it-salary-mumbai-pune-bangalore-2026" className="text-[#AB784A] underline">average IT salaries across Mumbai, Pune, and Bangalore</Link>.
               </p>
 
               <h2 className="text-3xl font-semibold text-white tracking-tight pt-8">Non-Negotiable Skills for 2026</h2>
@@ -156,7 +156,7 @@ export default function Blog1() {
                 The technical bar in Pune has risen sharply. Most product companies run a three to four round process: a screening round, a live coding round, a system design or frontend architecture round, and a culture-fit discussion. To stand out, focus on building two or three substantial projects that demonstrate real-world complexity — authentication, API integration, state management, and responsive design — rather than a long list of tutorial clones.
               </p>
               <p>
-                A polished portfolio matters more than ever. Recruiters in Pune routinely shortlist candidates based on their GitHub activity and live project links before they even open the resume. Learn exactly what to include and what to skip in our guide on <Link href="/blog/contract-vs-full-time-tech-career" className="text-[#AB784A] underline">choosing between contract and full-time roles</Link> once the offers start coming in.
+                A polished portfolio matters more than ever. Recruiters in Pune routinely shortlist candidates based on their GitHub activity and live project links before they even open the resume. Learn exactly what to include and what to skip in our guide on <Link href="/blog/it-contract-jobs-mumbai-pay-vs-full-time" className="text-[#AB784A] underline">choosing between contract and full-time roles</Link> once the offers start coming in.
               </p>
 
               <h2 className="text-3xl font-semibold text-white tracking-tight pt-8">Frequently Asked Questions</h2>

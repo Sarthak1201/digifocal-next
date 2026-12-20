@@ -159,7 +159,7 @@ export default function Blog3() {
                 Senior ServiceNow roles also assess how you operate within delivery teams. Be ready for: "Walk me through a complex integration you built end-to-end," "How do you keep customizations upgrade-safe?" and "How do you handle a stakeholder who wants heavy customization against best practice?" Structured, honest answers backed by real project examples win these rounds.
               </p>
               <p>
-                ServiceNow specialists frequently command premium contract rates in Mumbai. If you are weighing your options, read our breakdown of <Link href="/blog/contract-vs-full-time-tech-career" className="text-[#AB784A] underline">6-month contract jobs vs full-time CTC in Mumbai</Link>.
+                ServiceNow specialists frequently command premium contract rates in Mumbai. If you are weighing your options, read our breakdown of <Link href="/blog/it-contract-jobs-mumbai-pay-vs-full-time" className="text-[#AB784A] underline">6-month contract jobs vs full-time CTC in Mumbai</Link>.
               </p>
 
               <h2 className="text-3xl font-semibold text-white tracking-tight pt-8">Frequently Asked Questions</h2>

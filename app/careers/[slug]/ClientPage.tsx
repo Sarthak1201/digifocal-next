@@ -73,9 +73,11 @@ export default function JobDetail({ initialJob }: { initialJob?: Job }) {
             <span className="bg-white/5 border border-white/10 text-gray-300 px-3 py-1 rounded text-sm flex items-center gap-2">
               <Clock className="w-4 h-4 text-[#AB784A]" /> {job.employmentType.replace("_", " ")}
             </span>
-            <span className="bg-white/5 border border-white/10 text-gray-300 px-3 py-1 rounded text-sm flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#AB784A]" /> Posted {job.postedDate}
-            </span>
+            {job.postedDate && (
+              <span className="bg-white/5 border border-white/10 text-gray-300 px-3 py-1 rounded text-sm flex items-center gap-2">
+                <Calendar className="w-4 h-4 text-[#AB784A]" /> Posted {job.postedDate}
+              </span>
+            )}
           </div>
 
           <Button

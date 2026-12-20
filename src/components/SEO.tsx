@@ -13,7 +13,7 @@ export default function SEO({
   title, 
   description, 
   canonical, 
-  image = "/Digfocalwebsite.png", // Default to your logo if no image is provided
+  image = "/og-image.jpg", // Default to your logo if no image is provided
   type = "website" 
 }: SEOProps) {
   

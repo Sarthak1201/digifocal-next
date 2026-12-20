@@ -143,7 +143,7 @@ export default function Blog2() {
                 <li><strong className="text-white">Data engineers and LLM integration specialists</strong> for AI initiatives.</li>
               </ul>
               <p>
-                If you are weighing a ServiceNow contract specifically, our guide to <Link href="/blog/ace-technical-interview-ai-era" className="text-[#AB784A] underline">ServiceNow developer interview questions asked by Mumbai MNCs</Link> will help you walk into those conversations prepared.
+                If you are weighing a ServiceNow contract specifically, our guide to <Link href="/blog/servicenow-developer-interview-questions-mumbai" className="text-[#AB784A] underline">ServiceNow developer interview questions asked by Mumbai MNCs</Link> will help you walk into those conversations prepared.
               </p>
 
               <h2 className="text-3xl font-semibold text-white tracking-tight pt-8">Which Path Should You Choose in 2026?</h2>

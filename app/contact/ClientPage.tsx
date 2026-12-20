@@ -1,5 +1,5 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { Suspense, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
@@ -9,14 +9,40 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 
+// useSearchParams() forces client-side rendering up to the nearest Suspense
+// boundary. Keeping it inside this small component lets the rest of the
+// contact page (details, form markup) render on the server, so crawlers and
+// AI agents see it in the initial HTML.
+function ProductAwareFields({ withDefault }: { withDefault: boolean }) {
+  const searchParams = useSearchParams();
+  const product = withDefault ? (searchParams.get("product") ?? "").slice(0, 80) : "";
+  return <ProductFieldsMarkup product={product} />;
+}
+
+function ProductFieldsMarkup({ product }: { product: string }) {
+  return (
+    <>
+      <input type="hidden" name="inquirySource" value={product ? `${product} product page` : "Contact page"} />
+      <div className="space-y-2">
+        <Label htmlFor="subject">Subject *</Label>
+        <Input
+          id="subject"
+          name="inquirySubject"
+          required
+          placeholder="Project Inquiry"
+          defaultValue={product ? `${product} product walkthrough` : ""}
+          className="bg-background border-border"
+        />
+      </div>
+    </>
+  );
+}
+
 export default function Contact() {
   const { toast } = useToast();
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
-
-  const searchParams = useSearchParams();
-  const product = (searchParams.get("product") ?? "").slice(0, 80);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -86,7 +112,7 @@ export default function Contact() {
                   <div>
                     <h3 className="font-medium text-foreground mb-1">Email</h3>
                     <a
-                      href="mailto:contact@digifocal.in"
+                      href="mailto:alliance@digifocal.in"
                       className="text-muted-foreground hover:text-primary transition-colors"
                     >
                       alliance@digifocal.in
@@ -101,10 +127,10 @@ export default function Contact() {
                   <div>
                     <h3 className="font-medium text-foreground mb-1">Phone</h3>
                     <a
-                      href="tel:+919876543210"
+                      href="tel:+919892571003"
                       className="text-muted-foreground hover:text-primary transition-colors"
                     >
-                      +91 9892571003
+                      +91-9892571003
                     </a>
                   </div>
                 </div>
@@ -115,11 +141,21 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="font-medium text-foreground mb-1">Office</h3>
-                    <p className="text-muted-foreground">
-                      Thane, Mumbai
+                    <address className="not-italic text-muted-foreground">
+                      Digifocal IT Solutions Pvt. Ltd.
                       <br />
-                      Maharashtra, India
-                    </p>
+                      233, Swastik Plaza, Pokhran Road 2, Subhash Nagar,
+                      <br />
+                      Near Voltas, Thane (W), Maharashtra 400601, India
+                    </address>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Swastik+Plaza+Pokhran+Road+2+Thane+West+400601"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block mt-2 text-sm text-primary hover:underline"
+                    >
+                      Get directions
+                    </a>
                   </div>
                 </div>
               </div>
@@ -130,10 +166,22 @@ export default function Contact() {
                   Business Hours
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  Monday - Saturday: 9:00 AM - 6:00 PM IST
+                  Monday to Saturday: 10:00 AM to 7:00 PM IST
                   <br />
-                  
+                  2nd and 4th Saturday closed
                 </p>
+              </div>
+
+              <div className="mt-6 border border-border overflow-hidden">
+                <iframe
+                  title="Map showing Digifocal IT Solutions office, Swastik Plaza, Thane West"
+                  src="https://www.google.com/maps?q=Swastik+Plaza,+Pokhran+Road+2,+Thane+West,+Maharashtra+400601&output=embed"
+                  width="100%"
+                  height="240"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="block w-full border-0"
+                />
               </div>
             </div>
 
@@ -177,7 +225,6 @@ export default function Contact() {
                     >
                       <input type="hidden" name="form-name" value="contact" />
                       <input type="hidden" name="subject" value="New Digifocal enquiry from %{formName} (%{submissionId})" data-remove-prefix />
-                      <input type="hidden" name="inquirySource" value={product ? `${product} product page` : "Contact page"} />
                       <p className="hidden" aria-hidden="true">
                         <label>
                           Don&apos;t fill this out if you&apos;re human:
@@ -242,17 +289,9 @@ export default function Contact() {
                         />
                       </div>
 
-                      <div className="space-y-2">
-                        <Label htmlFor="subject">Subject *</Label>
-                        <Input
-                          id="subject"
-                          name="inquirySubject"
-                          required
-                          placeholder="Project Inquiry"
-                          defaultValue={product ? `${product} product walkthrough` : ""}
-                          className="bg-background border-border"
-                        />
-                      </div>
+                      <Suspense fallback={<ProductFieldsMarkup product="" />}>
+                        <ProductAwareFields withDefault />
+                      </Suspense>
 
                       <div className="space-y-2">
                         <Label htmlFor="message">Message *</Label>

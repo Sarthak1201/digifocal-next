@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
 import { buildServiceSchema, buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
 
-const TITLE = "IT Staffing & Talent Solutions Company in Mumbai & Thane, India";
+const TITLE = "IT Staffing & Recruitment in Mumbai & Thane | Digifocal";
 const DESCRIPTION =
   "Digifocal's IT recruitment and talent solutions connect elite tech professionals with top companies in Mumbai, Thane & across India — contract staffing, permanent hiring, and HR consulting.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "IT staffing company Mumbai",

@@ -130,7 +130,7 @@ export default function Blog4() {
                 Across all these hubs, recruiters consistently look for the same fundamentals in freshers: strong problem-solving (data structures and algorithms), at least one solid programming language, a couple of real projects on GitHub, and clear communication. For frontend-leaning candidates, React and JavaScript fundamentals are essential. For services companies, Java, SQL, and basic cloud awareness open the most doors.
               </p>
               <p>
-                A standout portfolio frequently matters more than your CGPA, especially at startups. If you want to know exactly which React skills employers in the region are paying a premium for, read our guide on <Link href="/blog/future-of-it-hiring-2026" className="text-[#AB784A] underline">companies hiring React developers and the skills they want</Link>.
+                A standout portfolio frequently matters more than your CGPA, especially at startups. If you want to know exactly which React skills employers in the region are paying a premium for, read our guide on <Link href="/blog/companies-hiring-react-developers-pune-2026" className="text-[#AB784A] underline">companies hiring React developers and the skills they want</Link>.
               </p>
 
               <h2 className="text-3xl font-semibold text-white tracking-tight pt-8">How to Apply Effectively</h2>

@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
 import { buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
 
-const TITLE = "Healthcare Software & Automation Solutions | Healthcare Industry";
+const TITLE = "Healthcare Software & Automation | Digifocal IT Solutions";
 const DESCRIPTION =
-  "HIPAA-aware healthcare software, EHR integrations, workflow automation, and healthcare IT consulting from Digifocal — serving hospitals, clinics, and healthtech firms in India.";
+  "Healthcare software, EHR integrations, workflow automation and the Clinic OS clinic management system from Digifocal, for clinics, hospitals and healthtech firms in India.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "healthcare software development India",

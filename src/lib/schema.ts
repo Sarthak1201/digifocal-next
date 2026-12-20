@@ -4,13 +4,14 @@
 
 export const SITE_URL = "https://digifocal.in";
 export const SITE_NAME = "Digifocal IT Solutions";
-export const OG_IMAGE = `${SITE_URL}/Digfocalwebsite.png`;
+export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 export const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}/#organization`,
   name: SITE_NAME,
+  legalName: "Digifocal IT Solutions Pvt. Ltd.",
   alternateName: "Digifocal",
   url: SITE_URL,
   logo: `${SITE_URL}/DigifocalLogo.jpg`,
@@ -20,7 +21,6 @@ export const ORGANIZATION_SCHEMA = {
   slogan: "Automation and software solutions that help businesses grow",
   email: "alliance@digifocal.in",
   telephone: "+91-9892571003",
-  priceRange: "$$",
   address: {
     "@type": "PostalAddress",
     streetAddress: "233, Swastik Plaza, Pokhran Road 2, Subhash Nagar, Near Voltas",
@@ -34,6 +34,18 @@ export const ORGANIZATION_SCHEMA = {
     latitude: 19.1943,
     longitude: 72.9702,
   },
+  hasMap:
+    "https://www.google.com/maps/search/?api=1&query=Swastik+Plaza+Pokhran+Road+2+Thane+West+400601",
+  // Office hours as shown in the site footer and on /contact.
+  // (2nd and 4th Saturdays are closed; mirror those as special hours on GBP.)
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "10:00",
+      closes: "19:00",
+    },
+  ],
   areaServed: [
     { "@type": "City", name: "Mumbai" },
     { "@type": "City", name: "Thane" },
@@ -104,19 +116,11 @@ export const ORGANIZATION_SCHEMA = {
       },
     ],
   },
+  // References only: the full WebApplication nodes live on the product pages
+  // under these @ids, so they are not redefined (and contradicted) here.
   owns: [
-    {
-      "@type": "WebApplication",
-      "@id": `${SITE_URL}/products/recruit-ai#software`,
-      name: "Digifocal Recruit AI",
-      url: `${SITE_URL}/products/recruit-ai`,
-    },
-    {
-      "@type": "WebApplication",
-      "@id": `${SITE_URL}/products/clinic-os#software`,
-      name: "Clinic OS",
-      url: `${SITE_URL}/products/clinic-os`,
-    },
+    { "@id": `${SITE_URL}/products/recruit-ai#software` },
+    { "@id": `${SITE_URL}/products/clinic-os#software` },
   ],
 };
 

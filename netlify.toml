@@ -16,3 +16,71 @@
   to = "/careers"
   status = 301
   force = true
+
+# Blog URLs renamed so each slug matches its article (Dec 2026)
+[[redirects]]
+  from = "/blog/ace-technical-interview-ai-era"
+  to = "/blog/servicenow-developer-interview-questions-mumbai"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/building-developer-portfolio"
+  to = "/blog/it-salary-mumbai-pune-bangalore-2026"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/contract-vs-full-time-tech-career"
+  to = "/blog/it-contract-jobs-mumbai-pay-vs-full-time"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/future-of-it-hiring-2026"
+  to = "/blog/companies-hiring-react-developers-pune-2026"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mastering-the-ats-resume"
+  to = "/blog/it-companies-hiring-freshers-thane-mumbai"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/soft-skills-hardest-requirement-tech"
+  to = "/blog/how-to-get-40-percent-hike-switching-it-jobs"
+  status = 301
+  force = true
+
+# Security headers for every response
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+# Images in /public are not content-hashed, so cache for a week and
+# revalidate in the background (change the file name to bust the cache).
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/*.jpeg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/*.mp4"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"

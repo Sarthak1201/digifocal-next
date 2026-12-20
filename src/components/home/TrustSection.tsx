@@ -4,13 +4,15 @@ import { motion } from "framer-motion";
 import { AnimatedText } from "@/components/animations/AnimatedSection";
 
 // Ensure these files exist in your /public folder!
+// Logos are trimmed, 160px-tall WebP files (see /public/logos) with their
+// intrinsic sizes, so the browser can reserve space and avoid layout shift.
 const clients = [
-  { name: "HDFC Ergo", logo: "/HDFCERGO.png" },
-  { name: "Kalpataru", logo: "/kalpataru.png" },
-  { name: "Datamatics", logo: "/Datamatics.png" },
-  { name: "NSEIT", logo: "/NSEIT.png" },
-  { name: "Mastek", logo: "/Mastek_logo.png" },
-  { name: "GreenPly", logo: "/Greenply_logo.svg.png" },
+  { name: "HDFC Ergo", logo: "/logos/hdfc-ergo.webp", width: 206, height: 160 },
+  { name: "Kalpataru", logo: "/logos/kalpataru.webp", width: 810, height: 160 },
+  { name: "Datamatics", logo: "/logos/datamatics.webp", width: 779, height: 160 },
+  { name: "NSEIT", logo: "/logos/nseit.webp", width: 280, height: 160 },
+  { name: "Mastek", logo: "/logos/mastek.webp", width: 612, height: 160 },
+  { name: "GreenPly", logo: "/logos/greenply.webp", width: 252, height: 160 },
 ];
 
 export function TrustSection() {
@@ -22,12 +24,8 @@ export function TrustSection() {
     // 1. Base styles for everyone
     let classes = "w-auto object-contain hover:scale-110 transition-transform duration-300 ";
 
-    // 2. Sizing Logic: Make Datamatics much bigger
-    if (clientName === "Datamatics") {
-      classes += "max-h-20 "; // 80px height (Large)
-    } else {
-      classes += "max-h-12 "; // 48px height (Standard)
-    }
+    // 2. Sizing: the WebP logos are already trimmed, so one height fits all
+    classes += "max-h-12 max-w-[200px] "; // 48px height
 
     // 3. Color Logic
     // Keep Datamatics white/bright
@@ -75,7 +73,14 @@ export function TrustSection() {
             >
               <img
                 src={client.logo}
-                alt={client.name}
+                // The second copy of the list only exists for the seamless
+                // loop, so it is hidden from screen readers.
+                alt={index < clients.length ? client.name : ""}
+                aria-hidden={index >= clients.length ? true : undefined}
+                width={client.width}
+                height={client.height}
+                loading="lazy"
+                decoding="async"
                 className={getLogoStyles(client.name)}
               />
             </div>

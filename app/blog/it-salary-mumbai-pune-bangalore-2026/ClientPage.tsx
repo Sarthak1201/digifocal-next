@@ -37,7 +37,7 @@ export default function Blog6() {
         <title>Average IT Salary in Mumbai vs Pune vs Bangalore 2026</title>
         <meta name="description" content="A comprehensive skill-wise breakdown of average IT salaries in Mumbai, Pune, and Bangalore for 2026. Compare CTCs for React, DevOps, and Full Stack roles." />
         <meta name="keywords" content="Average IT salary Mumbai vs Pune vs Bangalore, tech salaries 2026 India, software engineer CTC comparison, React developer salary Bangalore, DevOps salary Pune" />
-        <link rel="canonical" href="https://digifocal.in/blog/building-developer-portfolio" />
+        <link rel="canonical" href="https://digifocal.in/blog/it-salary-mumbai-pune-bangalore-2026" />
       </Helmet>
 
       {/* Hero Section */}
@@ -141,7 +141,7 @@ export default function Blog6() {
 
               <h2 className="text-3xl font-semibold text-white tracking-tight pt-8">Which City Should You Choose?</h2>
               <p>
-                Choose <strong className="text-white">Bangalore</strong> if you want maximum absolute compensation and access to the largest startup ecosystem. Choose <strong className="text-white">Pune</strong> if you value work-life balance and savings. Choose <strong className="text-white">Mumbai</strong> if you want to specialise in BFSI and FinTech, where the domain premium is highest. If you are targeting React roles specifically, our deep dive on <Link href="/blog/future-of-it-hiring-2026" className="text-[#AB784A] underline">companies hiring React developers in Pune</Link> breaks down the exact employers and skills in demand.
+                Choose <strong className="text-white">Bangalore</strong> if you want maximum absolute compensation and access to the largest startup ecosystem. Choose <strong className="text-white">Pune</strong> if you value work-life balance and savings. Choose <strong className="text-white">Mumbai</strong> if you want to specialise in BFSI and FinTech, where the domain premium is highest. If you are targeting React roles specifically, our deep dive on <Link href="/blog/companies-hiring-react-developers-pune-2026" className="text-[#AB784A] underline">companies hiring React developers in Pune</Link> breaks down the exact employers and skills in demand.
               </p>
 
               <h2 className="text-3xl font-semibold text-white tracking-tight pt-8">Frequently Asked Questions</h2>

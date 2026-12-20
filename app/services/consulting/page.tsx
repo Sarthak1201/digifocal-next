@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
 import { buildServiceSchema, buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
 
-const TITLE = "IT & Digital Transformation Consulting Services in Mumbai, India";
+const TITLE = "IT & Management Consulting in Mumbai & Thane | Digifocal";
 const DESCRIPTION =
-  "Digifocal provides IT strategy, digital transformation, and architecture consulting for growing enterprises in Mumbai, Thane & across India — align technology with business outcomes.";
+  "IT and management consulting from Digifocal: business strategy, digital transformation, organisational design, risk and process optimisation for companies in Mumbai, Thane and India.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "IT consulting services Mumbai",

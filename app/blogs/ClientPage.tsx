@@ -14,7 +14,7 @@ const AD_SLOT_BOTTOM = "XXXXXXXXXX";
 const blogPosts = [
   {
     id: 1,
-    slug: "future-of-it-hiring-2026",
+    slug: "companies-hiring-react-developers-pune-2026",
     title: "Companies Hiring React Developers in Pune 2026 — Salary, Skills, Top Employers",
     excerpt: "Discover the top companies in Pune aggressively hiring React developers in 2026, complete with real salary insights and required tech stacks.",
     date: "March 21, 2026",
@@ -23,7 +23,7 @@ const blogPosts = [
   },
   {
     id: 2,
-    slug: "contract-vs-full-time-tech-career",
+    slug: "it-contract-jobs-mumbai-pay-vs-full-time",
     title: "6-Month IT Contract Jobs Mumbai — What They Actually Pay vs Full-Time CTC",
     excerpt: "A deep dive into 6-month IT contract jobs in Mumbai. Are they worth the risk? See how the actual take-home pay compares to a full-time CTC.",
     date: "March 18, 2026",
@@ -32,7 +32,7 @@ const blogPosts = [
   },
   {
     id: 3,
-    slug: "ace-technical-interview-ai-era",
+    slug: "servicenow-developer-interview-questions-mumbai",
     title: "ServiceNow Developer Interview Questions Asked by Mumbai MNCs in 2026 Updated: March 2026",
     excerpt: "Ace your next technical round with this comprehensive list of ServiceNow developer questions currently being asked by top MNCs in Mumbai.",
     date: "March 15, 2026",
@@ -41,7 +41,7 @@ const blogPosts = [
   },
   {
     id: 4,
-    slug: "soft-skills-hardest-requirement-tech",
+    slug: "how-to-get-40-percent-hike-switching-it-jobs",
     title: "How to Get a 40% Hike When Switching IT Jobs in India — Real Numbers",
     excerpt: "Discover actionable strategies, real salary numbers, and the niche skills required to negotiate a 40% or higher CTC hike when switching jobs.",
     date: "March 10, 2026",
@@ -50,7 +50,7 @@ const blogPosts = [
   },
   {
     id: 5,
-    slug: "mastering-the-ats-resume",
+    slug: "it-companies-hiring-freshers-thane-mumbai",
     title: "IT Companies in Thane and Mumbai Hiring Freshers in 2026 — Full List",
     excerpt: "A complete 2026 guide to IT companies, MNCs, and startups in Thane, Navi Mumbai, and Mumbai actively hiring tech freshers.",
     date: "March 5, 2026",
@@ -59,7 +59,7 @@ const blogPosts = [
   },
   {
     id: 6,
-    slug: "building-developer-portfolio",
+    slug: "it-salary-mumbai-pune-bangalore-2026",
     title: "Average IT Salary in Mumbai vs Pune vs Bangalore 2026 — Skill-wise Breakdown",
     excerpt: "A comprehensive skill-wise breakdown of average IT salaries in Mumbai, Pune, and Bangalore. Compare CTCs for React, DevOps, and more.",
     date: "February 28, 2026",
@@ -104,6 +104,13 @@ export default function Blogs() {
             <h1 className="text-foreground mb-6 font-bold tracking-tight text-4xl md:text-5xl">Career Insights</h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
               Actionable advice, interview strategies, and insider knowledge to help you land your next big role in tech.
+            </p>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Hiring for your team?{" "}
+              <Link href="/services/talent" className="text-primary underline">
+                See our IT staffing and recruitment services
+              </Link>
+              .
             </p>
           </div>
         </div>

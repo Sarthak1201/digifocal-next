@@ -9,6 +9,9 @@ import {
   Target,
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
+import { DetailSections } from "@/components/content/DetailSections";
+import { SERVICE_CONTENT } from "@/data/pageContent";
+
 import { Button } from "@/components/ui/button";
 
 const capabilities = [
@@ -60,7 +63,7 @@ export default function Consulting() {
 
             {/* <div className="enterprise-divider mb-8" /> */}
 
-            <h1 className="text-foreground mb-6">Management Consulting</h1>
+            <h1 className="text-foreground mb-6">IT &amp; Management Consulting</h1>
 
             <p className="text-xl text-muted-foreground leading-relaxed">
               Strategic management advisory to help organizations improve
@@ -98,6 +101,7 @@ export default function Consulting() {
           </div>
         </div>
       </section>
+      <DetailSections content={SERVICE_CONTENT.consulting} />
     </Layout>
   );
 }

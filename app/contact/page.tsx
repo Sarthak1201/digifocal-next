@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
-import { Suspense } from "react";
 import { buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
 
-const TITLE = "Contact Digifocal | Automation & Software Solutions in Thane, Mumbai";
+const TITLE = "Contact Digifocal IT Solutions | Thane, Mumbai";
 const DESCRIPTION =
-  "Get in touch with Digifocal IT Solutions for business automation, custom software development, IT consulting, and IT talent solutions. Call +91-9892571003 or email alliance@digifocal.in.";
+  "Contact Digifocal IT Solutions in Thane for automation, custom software, IT consulting and IT staffing. Call +91-9892571003 or email alliance@digifocal.in.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "contact Digifocal",
@@ -44,9 +43,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <Suspense>
-        <ClientPage />
-      </Suspense>
+      <ClientPage />
     </>
   );
 }

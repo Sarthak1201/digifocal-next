@@ -129,7 +129,7 @@ export default function Blog5() {
                 Timing matters as much as skills. The strongest negotiating windows are when you have just shipped a high-visibility project, when your niche skill is trending (e.g., during an AI hiring wave), and during Q1–Q2 when fresh annual budgets are allocated. Avoid switching during hiring freezes or immediately after company-wide cost-cutting, when budgets are tightest.
               </p>
               <p>
-                It also helps to understand how compensation differs by city. A 40% hike in Bangalore may be partly eaten by higher rent, while the same hike in Pune stretches further. See our detailed <Link href="/blog/building-developer-portfolio" className="text-[#AB784A] underline">city-by-city salary comparison for Mumbai, Pune, and Bangalore</Link> before you decide where to move.
+                It also helps to understand how compensation differs by city. A 40% hike in Bangalore may be partly eaten by higher rent, while the same hike in Pune stretches further. See our detailed <Link href="/blog/it-salary-mumbai-pune-bangalore-2026" className="text-[#AB784A] underline">city-by-city salary comparison for Mumbai, Pune, and Bangalore</Link> before you decide where to move.
               </p>
 
               <h2 className="text-3xl font-semibold text-white tracking-tight pt-8">Frequently Asked Questions</h2>

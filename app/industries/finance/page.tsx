@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
 import { buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
 
-const TITLE = "Banking & Fintech Software Solutions | Finance Industry";
+const TITLE = "Banking & Fintech Software and Automation | Digifocal";
 const DESCRIPTION =
   "Digital transformation, secure platforms, process automation, and IT talent solutions for banks, NBFCs, and fintech firms in Mumbai and across India.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "fintech software development company",

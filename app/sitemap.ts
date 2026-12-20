@@ -17,44 +17,50 @@ const BASE = "https://digifocal.in";
 // an empty sitemap).
 export const dynamic = "force-dynamic";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
+// lastModified must reflect real content changes: stamping every URL with
+// "now" on each request teaches Google to ignore the field. Update the date
+// for a route when its content actually changes.
+const ROUTES: { path: string; lastModified: string }[] = [
+  { path: "/", lastModified: "2026-12-20" },
+  { path: "/services", lastModified: "2026-07-04" },
+  { path: "/services/software-solutions", lastModified: "2026-12-20" },
+  { path: "/services/automation", lastModified: "2026-12-20" },
+  { path: "/services/consulting", lastModified: "2026-12-20" },
+  { path: "/services/talent", lastModified: "2026-12-20" },
+  { path: "/products/recruit-ai", lastModified: "2026-08-27" },
+  { path: "/products/clinic-os", lastModified: "2026-08-27" },
+  { path: "/industries", lastModified: "2026-07-04" },
+  { path: "/industries/finance", lastModified: "2026-12-20" },
+  { path: "/industries/healthcare", lastModified: "2026-12-20" },
+  { path: "/industries/retail", lastModified: "2026-12-20" },
+  { path: "/industries/startups", lastModified: "2026-12-20" },
+  { path: "/careers", lastModified: "2026-07-04" },
+  { path: "/about", lastModified: "2026-07-04" },
+  { path: "/contact", lastModified: "2026-12-20" },
+  { path: "/privacy-policy", lastModified: "2026-12-11" },
+  { path: "/blogs", lastModified: "2026-12-20" },
+  { path: "/blog/companies-hiring-react-developers-pune-2026", lastModified: "2026-05-22" },
+  { path: "/blog/it-contract-jobs-mumbai-pay-vs-full-time", lastModified: "2026-05-22" },
+  { path: "/blog/servicenow-developer-interview-questions-mumbai", lastModified: "2026-05-22" },
+  { path: "/blog/how-to-get-40-percent-hike-switching-it-jobs", lastModified: "2026-05-22" },
+  { path: "/blog/it-companies-hiring-freshers-thane-mumbai", lastModified: "2026-05-22" },
+  { path: "/blog/it-salary-mumbai-pune-bangalore-2026", lastModified: "2026-05-22" },
+];
 
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${BASE}/`, changeFrequency: "daily", priority: 1.0, lastModified: now },
-    { url: `${BASE}/services`, changeFrequency: "weekly", priority: 0.9, lastModified: now },
-    { url: `${BASE}/services/software-solutions`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
-    { url: `${BASE}/services/automation`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
-    { url: `${BASE}/services/consulting`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
-    { url: `${BASE}/services/talent`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
-    { url: `${BASE}/products/recruit-ai`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-08-27") },
-    { url: `${BASE}/products/clinic-os`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-08-27") },
-    { url: `${BASE}/industries`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
-    { url: `${BASE}/industries/finance`, changeFrequency: "monthly", priority: 0.7, lastModified: now },
-    { url: `${BASE}/industries/healthcare`, changeFrequency: "monthly", priority: 0.7, lastModified: now },
-    { url: `${BASE}/industries/retail`, changeFrequency: "monthly", priority: 0.7, lastModified: now },
-    { url: `${BASE}/industries/startups`, changeFrequency: "monthly", priority: 0.7, lastModified: now },
-    { url: `${BASE}/careers`, changeFrequency: "daily", priority: 0.9, lastModified: now },
-    { url: `${BASE}/about`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
-    { url: `${BASE}/contact`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
-    { url: `${BASE}/privacy-policy`, changeFrequency: "yearly", priority: 0.5, lastModified: now },
-    { url: `${BASE}/blogs`, changeFrequency: "weekly", priority: 0.9, lastModified: now },
-    { url: `${BASE}/blog/future-of-it-hiring-2026`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
-    { url: `${BASE}/blog/contract-vs-full-time-tech-career`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
-    { url: `${BASE}/blog/ace-technical-interview-ai-era`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
-    { url: `${BASE}/blog/soft-skills-hardest-requirement-tech`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
-    { url: `${BASE}/blog/mastering-the-ats-resume`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
-    { url: `${BASE}/blog/building-developer-portfolio`, changeFrequency: "monthly", priority: 0.8, lastModified: now },
-  ];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // priority/changefreq are omitted: Google ignores both.
+  const staticRoutes: MetadataRoute.Sitemap = ROUTES.map((r) => ({
+    url: `${BASE}${r.path}`,
+    lastModified: new Date(r.lastModified),
+  }));
 
   let jobRoutes: MetadataRoute.Sitemap = [];
   try {
+    // getJobs() already drops inactive and expired roles.
     const jobs = await getJobs();
     jobRoutes = jobs.map((job) => ({
       url: `${BASE}/careers/${job.slug}`,
-      changeFrequency: "weekly",
-      priority: 0.7,
-      lastModified: job.postedDate ? new Date(job.postedDate) : now,
+      ...(job.postedDate ? { lastModified: new Date(job.postedDate) } : {}),
     }));
   } catch {
     // If the Sheet is unreachable at build time, still ship the static routes.

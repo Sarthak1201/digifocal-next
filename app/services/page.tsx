@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
 import { buildBreadcrumbSchema, OG_IMAGE } from "@/lib/schema";
 
-const TITLE = "Automation, Software & IT Consulting Services";
+const TITLE = "Automation, Software, Consulting & Staffing | Digifocal";
 const DESCRIPTION =
   "Explore Digifocal's services: business automation & RPA, custom software development, IT & digital transformation consulting, and IT talent solutions — delivered from Thane & Mumbai across India.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "automation services India",

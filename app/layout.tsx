@@ -60,7 +60,7 @@ export const metadata: Metadata = {
       "Automation and software solutions company in Thane & Mumbai, India — RPA, workflow automation, AI automation, custom software development, and IT consulting.",
     type: "website",
     url: "https://digifocal.in/",
-    images: [{ url: OG_IMAGE, width: 1536, height: 1024, alt: "Digifocal IT Solutions" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 800, alt: "Digifocal IT Solutions" }],
   },
   twitter: {
     card: "summary_large_image",
